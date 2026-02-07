@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Playfair Display', serif;
+
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,215,230,0.35), transparent 45%),
+    radial-gradient(circle at 70% 70%, rgba(255,235,210,0.4), transparent 45%),
+    linear-gradient(135deg, #fffdf7, #fff6ec 45%, #fdf1e6);
+  position: relative;
+}
+
+/* PAPER TEXTURE */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(0,0,0,0.025),
+      rgba(0,0,0,0.025) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+  pointer-events: none;
+}
+
+/* SPARKLES */
+.sparkles span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #ffd700, transparent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: sparkle 10s infinite ease-in-out;
+}
+
+.sparkles span:nth-child(1){left:20%;animation-delay:0s}
+.sparkles span:nth-child(2){left:40%;animation-delay:3s}
+.sparkles span:nth-child(3){left:60%;animation-delay:6s}
+.sparkles span:nth-child(4){left:80%;animation-delay:1.5s}
+
+@keyframes sparkle {
+  0% { bottom: -10px; opacity: 0; }
+  40% { opacity: 0.8; }
+  100% { bottom: 110%; opacity: 0; }
+}
+
+/* FLOATING EMOJIS */
+.emojis span {
+  position: absolute;
+  font-size: 30px;
+  opacity: 0;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+  animation: floatSoft 14s infinite ease-in-out;
+}
+
+.emojis span:nth-child(1){left:10%;animation-delay:0s}
+.emojis span:nth-child(2){left:28%;animation-delay:4s}
+.emojis span:nth-child(3){left:50%;animation-delay:7s}
+.emojis span:nth-child(4){left:72%;animation-delay:3s}
+.emojis span:nth-child(5){left:90%;animation-delay:6s}
+
+@keyframes floatSoft {
+  0% { bottom:-40px; opacity:0; transform:translateX(0); }
+  30% { opacity:1; }
+  50% { transform:translateX(14px); }
+  100% { bottom:110%; opacity:0; transform:translateX(-14px); }
+}
+
+.container {
+  text-align: center;
+  z-index: 2;
+  position: relative;
+}
+
+/* ENVELOPE */
+.envelope {
+  width: 440px;
+  height: 300px;
+  border-radius: 42px;
+  background: linear-gradient(145deg, #ff9fbe, #ff6f91);
+  box-shadow: 0 45px 90px rgba(0,0,0,0.35);
+  cursor: pointer;
+  position: relative;
+}
+
+/* FLAP */
+.flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #ff85ad, #ff4f81);
+  clip-path: polygon(0 0, 50% 65%, 100% 0);
+  border-radius: 42px 42px 0 0;
+  transform-origin: top;
+  transition: transform 1s ease;
+  z-index: 3;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  pointer-events: none;
+}
+
+/* LETTER */
+.letter {
+  width: 390px;
+  height: 270px;
+  padding: 32px;
+  border-radius: 30px;
+  background: #fffefb;
+  border: 2px solid #e6c75f;
+  position: absolute;
+  top: 18px;
+  left: 25px;
+  transform: translateY(190%);
+  opacity: 0;
+  transition: transform 1.1s ease, opacity 1s ease;
+  box-shadow: 0 45px 90px rgba(0,0,0,0.35);
+  z-index: 4;
+}
+
+.envelope.open .letter {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* TEXT */
+h1, h2 { color: #b03060; }
+p { color: #8b0038; line-height: 1.5; }
+
+/* BUTTONS */
+button {
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  margin-top: 18px;
+}
+
+.primary {
+  background: #ffd1e1;
+  color: #8b0038;
+}
+
+.secondary {
+  background: #555;
+  color: white;
+}
+
+/* CARDS */
+.hidden { display: none; }
+
+.card {
+  background: #fffefb;
+  padding: 44px;
+  width: 440px;
+  border-radius: 34px;
+  box-shadow: 0 45px 90px rgba(0,0,0,0.35);
+}
+
+/* CELEBRATION (created ONLY after YES) */
+.celebration {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #fffdf7, #ffe6ef);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.yayy {
+  font-size: 72px;
+  color: #b03060;
+  animation: pulse 1.2s infinite ease-in-out;
+  z-index: 10;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 16px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh) rotate(0deg); }
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.firework {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  from { transform: scale(0); opacity: 1; }
+  to { transform: scale(7); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://youtu.be/MAvHJCModP0?si=A8oyeDd0Wm2x_13_" type="audio/mpeg">
+</audio>
+
+<div class="sparkles">
+  <span></span><span></span><span></span><span></span>
+</div>
+
+<div class="emojis">
+  <span>💖</span><span>💗</span><span>✨</span><span>💕</span><span>💞</span>
+</div>
+
+<div class="container">
+
+  <!-- ENVELOPE -->
+  <div class="envelope" id="envelope" onclick="openEnvelope()">
+    <div class="flap"></div>
+    <div class="letter">
+      <h2>Hey Saina 💕</h2>
+      <p>
+I just wanted to say this somewhere special.
+You’re genuinely an amazing person — you make things feel lighter without even trying.
+Since this might be our last year like this, I wanted to do something small but meaningful for you 🤍
+</p>
+
+      <button class="primary" onclick="openMini(event)">Open</button>
+    </div>
+  </div>
+
+  <!-- MINI -->
+  <div class="card hidden" id="mini">
+   <h2>So…</h2>
+<p>
+There’s something small I wanted to ask you.<br>
+Nothing serious — just from me to you 🤍
+</p>
+
+    <button class="primary" onclick="openValentine()">Continue</button>
+  </div>
+
+  <!-- VALENTINE -->
+  <div class="valentine hidden" id="valentine">
+    <h1>Would you like to spend Valentines together? 💖</h1>
+    <br>
+    <button id="yesBtn" class="primary" onclick="yes()">YES 💗</button>
+    <button id="noBtn" class="secondary" onclick="no()">NO</button>
+  </div>
+
+  <!-- SAD -->
+  <div class="card hidden" id="sad">
+    <h2>😞</h2>
+    <p>
+      Its Ok then ig<br>
+      I still hope you’re smiling 
+    </p>
+    <div style="font-size:32px"></div>
+  </div>
+
+</div>
+
+<script>
+
+const FORM_ID = "1FAIpQLSeLsa35LmGQ2letYbkRBhmMyO1TyjLlpMKhwetl2sutN9ZGRg";
+const ENTRY_ID = "entry.1928116778";
+function sendResponse(value) {
+  fetch(`https://docs.google.com/forms/d/e/${FORM_ID}/formResponse`, {
+    method: "POST",
+    mode: "no-cors",
+    body: new URLSearchParams({
+      [ENTRY_ID]: value
+    })
+  });
+}
+
+const music = document.getElementById("bgMusic");
+document.body.addEventListener("click", () => music.play(), { once:true });
+
+let noCount = 0;
+const noTexts = [
+  "Are you sure?😳",
+  "think again…",
+  ".......",
+  "Really sure? 🤔",
+  "......",
+  "One more chance?",
+  "Please 🥺",
+  "ARE YOU SURE?",
+  "Still no?",
+  "Okay… 😞"
+];
+
+function openEnvelope() {
+  document.getElementById("envelope").classList.add("open");
+}
+
+function openMini(e) {
+  e.stopPropagation();
+  document.getElementById("envelope").style.display = "none";
+  document.getElementById("mini").classList.remove("hidden");
+}
+
+function openValentine() {
+  document.getElementById("mini").style.display = "none";
+  document.getElementById("valentine").classList.remove("hidden");
+}
+
+function yes() {
+  document.getElementById("valentine").style.display = "none";
+
+  const celebration = document.createElement("div");
+  celebration.className = "celebration";
+  celebration.innerHTML = `<div class="yayy">YAYYY 💖</div>`;
+  document.body.appendChild(celebration);
+
+  const colors = ["#ff4f91","#ff6fae","#ffd700","#ff85ad","#ff9fcf"];
+
+  setInterval(() => {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration = Math.random()*3 + 3 + "s";
+    celebration.appendChild(c);
+    setTimeout(()=>c.remove(),6000);
+  },140);
+
+  setInterval(() => {
+    const f = document.createElement("div");
+    f.className = "firework";
+    f.style.left = Math.random()*100 + "vw";
+    f.style.top = Math.random()*70 + "vh";
+    f.style.background = colors[Math.floor(Math.random()*colors.length)];
+    celebration.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  },450);
+}
+
+function no() {
+  noCount++;
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+
+  if (noCount < 10) {
+    noBtn.textContent = noTexts[noCount - 1];
+    noBtn.style.transform = `scale(${1 - noCount * 0.05})`;
+    yesBtn.style.transform = `scale(${1 + noCount * 0.08})`;
+  } else {
+    document.getElementById("valentine").style.display = "none";
+    document.getElementById("sad").classList.remove("hidden");
+  }
+}
+</script>
+
+</body>
+</html>
